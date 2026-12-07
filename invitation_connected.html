@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee8dc">
+<title>새내기 초청잔치</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700;800&display=swap');
+:root{--paper:#f2ecdf;--ink:#211f1b;--muted:#756e63;--line:#39352e;--red:#9b3027}
+*{box-sizing:border-box}
+body{margin:0;background:#d8d1c5;color:var(--ink);font-family:'Gowun Batang',serif}
+button,input,select,textarea{font:inherit}
+.page{width:min(100%,760px);margin:0 auto;min-height:100vh;background:var(--paper);padding:22px 18px 50px;position:relative;overflow:hidden}
+.paper-grain{position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.content{position:relative;z-index:1}
+.kicker{font-size:11px;letter-spacing:.22em;text-align:center;margin:8px 0 24px}
+.envelope-stage{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.envelope-stage h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(32px,8vw,54px);line-height:1.12;margin:0 0 12px}
+.envelope-stage p{font-size:14px;color:var(--muted);margin:0 0 35px}
+.envelope{width:min(82vw,390px);height:250px;position:relative;cursor:pointer;filter:drop-shadow(0 13px 12px #0002);perspective:900px}
+.env-back{position:absolute;inset:0;background:#d8cdbb;border:2px solid var(--ink);border-radius:4px}
+.letter-peek{position:absolute;left:8%;right:8%;top:7%;height:84%;background:#faf6ed;border:1px solid #8b8274;display:flex;align-items:center;justify-content:center;transition:transform .8s ease}
+.letter-peek span{font-family:'Black Han Sans';font-size:23px;letter-spacing:.12em}
+.env-left,.env-right,.env-bottom{position:absolute;inset:0}
+.env-left{background:#e8dece;clip-path:polygon(0 0,52% 52%,0 100%);border-left:2px solid var(--ink)}
+.env-right{background:#e2d7c5;clip-path:polygon(100% 0,48% 52%,100% 100%)}
+.env-bottom{background:#d2c4af;clip-path:polygon(0 100%,50% 48%,100% 100%);border-bottom:2px solid var(--ink)}
+.env-flap{position:absolute;inset:0;background:#cfc0a9;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .85s cubic-bezier(.2,.7,.2,1);z-index:4;border-top:2px solid var(--ink)}
+.seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--red);color:#f8eee0;display:grid;place-items:center;font-family:'Black Han Sans';font-size:22px;border:2px solid #6e211c;box-shadow:0 2px 0 #6e211c}
+.opened .env-flap{transform:rotateX(180deg);z-index:0}
+.opened .letter-peek{transform:translateY(-95px)}
+.opened .seal{opacity:0;transition:opacity .2s}
+.open-btn{margin-top:26px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:13px 28px;letter-spacing:.08em;cursor:pointer}
+.hint{font-size:11px;color:var(--muted);margin-top:13px}
+.invitation{display:none;animation:rise .9s ease both}
+.invitation.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.frame{border:3px double var(--ink);outline:1px solid var(--ink);outline-offset:5px;padding:24px 18px;margin:15px 5px 30px;position:relative;text-align:center}
+.frame:before,.frame:after{content:"✦";position:absolute;background:var(--paper);padding:0 8px;font-size:17px}
+.frame:before{top:-13px;left:50%;transform:translateX(-50%)}
+.frame:after{bottom:-13px;left:50%;transform:translateX(-50%)}
+.eyebrow{font-size:12px;letter-spacing:.2em;margin:0 0 13px}
+.invite-title{font-family:'Black Han Sans',sans-serif;font-size:clamp(37px,10vw,64px);line-height:1.05;margin:0}
+.invite-sub{font-size:17px;font-weight:700;margin:14px 0 20px}
+.guest{display:inline-block;border-bottom:2px solid var(--ink);padding:0 8px 5px;font-size:22px;font-weight:700;margin:10px 0}
+.welcome{font-size:14px;line-height:1.9;margin:15px auto 0;max-width:440px}
+.details{border-top:1px dashed #82796d;border-bottom:1px dashed #82796d;margin:25px 0;padding:16px 0;display:grid;gap:13px;text-align:left}
+.detail{display:grid;grid-template-columns:82px 1fr;gap:8px;font-size:14px}
+.detail b{font-family:'Black Han Sans';font-weight:400;letter-spacing:.04em}
+.password{background:var(--ink);color:var(--paper);padding:15px 10px;text-align:center;margin:22px 0 0;font-size:14px}
+.password strong{font-family:'Black Han Sans';font-size:23px;margin-left:8px;letter-spacing:.1em}
+.section{margin:34px 0 0}
+.section-head{text-align:center;margin-bottom:18px}
+.section-head .en{font-size:10px;letter-spacing:.24em;color:var(--muted)}
+.section-head h2{font-family:'Black Han Sans';font-size:26px;margin:5px 0 0}
+.card{border:1px solid var(--line);padding:20px 16px;background:#f7f2e8;box-shadow:4px 4px 0 #d4cbbb}
+.field{margin:0 0 17px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select,textarea{width:100%;border:1px solid #aaa092;background:#fffdf8;border-radius:0;padding:12px;color:var(--ink);font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.radio-row{display:flex;gap:10px}
+.radio-option{flex:1;position:relative}
+.radio-option input{position:absolute;opacity:0;width:1px;height:1px}
+.radio-option span{display:block;text-align:center;border:1px solid #aaa092;padding:12px 6px;background:#fffdf8;font-size:14px}
+.radio-option input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.small{font-size:11px;color:var(--muted);line-height:1.7}
+.submit{width:100%;border:0;background:var(--ink);color:var(--paper);padding:15px;font-family:'Black Han Sans';font-size:18px;letter-spacing:.08em;cursor:pointer;margin-top:5px}
+.submit:disabled{opacity:.5}
+#result{display:none;text-align:center;padding:18px;border:1px dashed var(--line);margin-top:16px;font-weight:700;line-height:1.8}
+.footer{text-align:center;font-size:11px;color:var(--muted);margin:38px 0 10px;letter-spacing:.08em}
+.hidden{display:none!important}
+@media(min-width:600px){.page{padding:30px 44px 60px}.frame{padding:32px 34px}.card{padding:26px 28px}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="paper-grain"></div>
+<div class="content">
+  <div class="kicker">A SPECIAL INVITATION · YOUTH FELLOWSHIP</div>
+  <section class="envelope-stage" id="opening">
+    <h1>YOU ARE<br>INVITED!</h1>
+    <p>당신을 위한 특별한 초대장이 도착했습니다.</p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="봉투 열기">
+      <div class="env-back"></div>
+      <div class="letter-peek"><span>초대장</span></div>
+      <div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div>
+      <div class="env-flap"></div><div class="seal">초</div>
+    </div>
+    <button class="open-btn" id="openBtn">초대장 열어보기</button>
+    <div class="hint">봉투를 눌러 초대장을 확인하세요</div>
+  </section>
+
+  <main class="invitation" id="invitation">
+    <div class="frame">
+      <p class="eyebrow">♣ 초 대 고 지 ♣</p>
+      <h1 class="invite-title">새내기<br>초청잔치</h1>
+      <p class="invite-sub">오시는 분 대환영!</p>
+      <div class="guest"><span id="guestName">초대받은 분</span> 님</div>
+      <p class="welcome">새로운 만남과 즐거운 웃음이 있는 자리에<br>당신을 초대합니다. 함께해 주세요!</p>
+      <div class="details">
+        <div class="detail"><b>일시</b><span>12월 19일 (토) · 오후 5시</span></div>
+        <div class="detail"><b>장소</b><span>비전홀</span></div>
+        <div class="detail"><b>복장</b><span>빨강 또는 초록</span></div>
+      </div>
+      <div class="password">※ 입장 시 암호를 대시오!<br><strong>에바다!</strong></div>
+    </div>
+
+    <section class="section">
+      <div class="section-head"><div class="en">RSVP</div><h2>참석 여부 알려주세요</h2></div>
+      <div class="card">
+        <form id="inviteForm">
+          <input type="hidden" name="초대받은이름" id="formGuestName">
+          <div class="field">
+            <label>참석 여부 *</label>
+            <div class="radio-row">
+              <label class="radio-option"><input type="radio" name="참석여부" value="참석" required><span>참석할게요</span></label>
+              <label class="radio-option"><input type="radio" name="참석여부" value="불참" required><span>아쉽지만 불참</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="phone">연락처 *</label>
+            <input id="phone" name="연락처" type="tel" inputmode="tel" placeholder="010-0000-0000" required>
+          </div>
+          <div class="section-head" style="margin:28px 0 18px"><div class="en">GET TO KNOW YOU</div><h2>나를 소개합니다</h2></div>
+          <div class="field">
+            <label for="introName">이름 *</label>
+            <input id="introName" name="이름" type="text" placeholder="이름을 입력해 주세요" required>
+          </div>
+          <div class="field">
+            <label for="birth">나이 (년생) *</label>
+            <input id="birth" name="출생연도" type="number" min="1900" max="2100" inputmode="numeric" placeholder="예: 2001" required>
+          </div>
+          <div class="field">
+            <label for="position">청년부 내 나의 포지션</label>
+            <input id="position" name="청년부포지션" type="text" placeholder="예: 분위기 메이커, 조용한 관찰자">
+          </div>
+          <div class="field">
+            <label for="talent">장기자랑</label>
+            <input id="talent" name="장기자랑" type="text" placeholder="숨겨둔 재능을 알려주세요">
+          </div>
+          <div class="field">
+            <label for="message">한마디</label>
+            <textarea id="message" name="한마디" placeholder="함께 나누고 싶은 말을 적어주세요"></textarea>
+          </div>
+          <p class="small">입력하신 정보는 새내기 초청잔치 준비 및 참석 확인 목적으로만 사용됩니다. 제출 시 정보 수집 및 이용에 동의한 것으로 간주합니다.</p>
+          <button class="submit" id="submitBtn" type="submit">작성 완료 · 제출하기</button>
+        </form>
+        <div id="result" role="status"></div>
+      </div>
+    </section>
+    <div class="footer">WE CAN'T WAIT TO SEE YOU · SEE YOU SOON!</div>
+  </main>
+</div>
+</div>
+<iframe name="submitFrame" id="submitFrame" class="hidden"></iframe>
+<script>
+/* 배포 후 Google Apps Script 웹 앱 URL을 아래에 붙여넣으세요. */
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBFp3A8xahSJCYe6uj82QMUMrVHUSseUecWUXK8URqC2O4DOJ01l1DY-O8J84hnRWpGQ/exec";
+const params = new URLSearchParams(location.search);
+const invitee = params.get("name") || params.get("to") || "";
+const safeName = invitee.trim().slice(0,30);
+document.getElementById("guestName").textContent = safeName || "초대받은 분";
+document.getElementById("formGuestName").value = safeName;
+document.getElementById("introName").value = safeName;
+
+const envelope = document.getElementById("envelope");
+const openBtn = document.getElementById("openBtn");
+function openInvitation(){
+  if(envelope.classList.contains("opened")) return;
+  envelope.classList.add("opened");
+  openBtn.disabled = true;
+  setTimeout(()=>{
+    document.getElementById("opening").style.display="none";
+    document.getElementById("invitation").classList.add("show");
+    window.scrollTo({top:0,behavior:"smooth"});
+  },900);
+}
+openBtn.addEventListener("click",openInvitation);
+envelope.addEventListener("click",openInvitation);
+envelope.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openInvitation();}});
+
+const form = document.getElementById("inviteForm");
+const frame = document.getElementById("submitFrame");
+let waiting = false;
+frame.addEventListener("load",()=>{
+  if(!waiting) return;
+  waiting=false;
+  document.getElementById("submitBtn").disabled=false;
+  form.classList.add("hidden");
+  const result=document.getElementById("result");
+  result.style.display="block";
+  result.textContent="응답이 접수되었습니다. 함께해 주셔서 감사합니다!";
+});
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(GOOGLE_SCRIPT_URL.startsWith("PASTE_")){
+    alert("아직 응답 저장소가 연결되지 않았어요. 안내 파일의 Google Apps Script 설정을 먼저 완료해 주세요.");
+    return;
+  }
+  if(waiting) return;
+  waiting=true;
+  document.getElementById("submitBtn").disabled=true;
+  const sendForm=document.createElement("form");
+  sendForm.method="POST";
+  sendForm.action=GOOGLE_SCRIPT_URL;
+  sendForm.target="submitFrame";
+  [...new FormData(form).entries()].forEach(([name,value])=>{
+    const input=document.createElement("input");
+    input.type="hidden";input.name=name;input.value=value;sendForm.appendChild(input);
+  });
+  document.body.appendChild(sendForm);
+  sendForm.submit();
+  sendForm.remove();
+  setTimeout(()=>{
+    if(waiting){
+      waiting=false;
+      document.getElementById("submitBtn").disabled=false;
+      alert("제출 결과를 확인하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+    }
+  },12000);
+});
+</script>
+</body>
+</html>
