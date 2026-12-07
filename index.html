@@ -347,7 +347,7 @@ textarea{min-height:84px;resize:vertical}
           </div>
           <div class="field">
             <label for="phone">연락처 * <small>PHONE NUMBER</small></label>
-            <input id="phone" name="연락처" type="tel" inputmode="tel" placeholder="010-0000-0000" required>
+            <input id="phone" name="연락처" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required>
           </div>
           <div class="section-head" style="margin:28px 0 18px"><div class="en">GET TO KNOW YOU</div><h2>나를 소개합니다</h2><p class="intro-note">※ 재치있고 진지한 답변 기대하겠습니다.<br><span>We look forward to your witty and thoughtful answers.</span></p></div>
           <div class="field">
@@ -386,11 +386,15 @@ textarea{min-height:84px;resize:vertical}
           </div>
           <div class="field">
             <label for="hobby">취미 <small>HOBBY</small></label>
-            <input id="hobby" name="취미" type="text" placeholder="ex. 넷플릭싱, 지나가는 강아지 귀여워하기, 성공하는 사람들의 공통점 연구">
+            <textarea id="hobby" name="취미" rows="2" placeholder="ex. 넷플릭싱, 지나가는 강아지 귀여워하기, 성공하는 사람들의 공통점 연구"></textarea>
+          </div>
+          <div class="field">
+            <label for="skill">특기 <small>SKILL</small></label>
+            <input id="skill" name="특기" type="text" placeholder="ex. 웨이트 트레이닝, 돌줍기, 빨래개기">
           </div>
           <div class="field">
             <label for="talent">장기자랑 <small>SPECIAL TALENT</small></label>
-            <input id="talent" name="장기자랑" type="text" placeholder="ex. 웨이트 트레이닝, 돌줍기, 빨래개기">
+            <input id="talent" name="장기자랑" type="text" placeholder="ex. 큐브 맞추기, 랩으로 주문하기, 수학문제 풀기">
           </div>
           <div class="field">
             <label for="message">한마디 <small>A MESSAGE</small></label>
@@ -440,6 +444,21 @@ function openInvitation(){
 openBtn.addEventListener("click",openInvitation);
 envelope.addEventListener("click",openInvitation);
 envelope.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openInvitation();}});
+
+// 전화번호: 숫자만 입력해도 하이픈을 자동으로 삽입합니다.
+const phoneInput = document.getElementById("phone");
+phoneInput.addEventListener("input", () => {
+  let digits = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+  if (digits.startsWith("02")) {
+    if (digits.length > 2 && digits.length <= 6) digits = digits.replace(/(02)(\d+)/, "$1-$2");
+    else if (digits.length > 6) digits = digits.replace(/(02)(\d{3,4})(\d{0,4})/, "$1-$2-$3");
+  } else if (digits.length > 7) {
+    digits = digits.replace(/(\d{3})(\d{3,4})(\d{0,4})/, "$1-$2-$3");
+  } else if (digits.length > 3) {
+    digits = digits.replace(/(\d{3})(\d+)/, "$1-$2");
+  }
+  phoneInput.value = digits;
+});
 
 const form = document.getElementById("inviteForm");
 const frame = document.getElementById("submitFrame");
