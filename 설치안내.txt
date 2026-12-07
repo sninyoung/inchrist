@@ -1,0 +1,30 @@
+새내기 초청잔치 웹 초대장 설치 안내
+
+구성 파일
+- invitation.html : 초대장 웹페이지
+- Code.gs : Google 스프레드시트 응답 저장 스크립트
+
+1. Google 스프레드시트를 새로 만듭니다.
+2. 스프레드시트 메뉴에서 확장 프로그램 > Apps Script를 엽니다.
+3. Code.gs 내용을 붙여넣고 저장합니다.
+4. 배포 > 새 배포 > 유형: 웹 앱을 선택합니다.
+   - 다음 사용자 인증: 나
+   - 액세스 권한: 모든 사용자
+5. 배포 후 표시되는 웹 앱 URL을 복사합니다.
+6. invitation.html을 메모장/VS Code로 열고 아래 문구를 찾습니다.
+   PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE
+   이 문구를 복사한 웹 앱 URL로 바꿉니다.
+7. 저장한 invitation.html을 웹 호스팅에 올립니다.
+   GitHub Pages, Netlify 등 정적 웹 호스팅을 사용할 수 있습니다.
+
+개인별 링크 예시
+https://내초대장주소/invitation.html?name=김신영
+https://내초대장주소/invitation.html?name=이민수
+
+주의
+- 현재 날짜/장소/복장/암호는 제공된 초대장 이미지의 내용으로 입력했습니다.
+- 배포 전에 행사 정보가 맞는지 확인하세요.
+- 실제 응답 수집은 Google Apps Script URL을 연결한 뒤 작동합니다.
+- 연락처와 자기소개 정보가 수집되므로 초대받은 사람에게 수집 목적을 알리고,
+  응답 시 정보 수집·이용 동의를 받으세요. 스프레드시트 접근 권한은 관리자에게만 제한하세요.
+- Google Apps Script 배포 설정이나 Google 정책 변경에 따라 추가 권한 승인이 필요할 수 있습니다.
