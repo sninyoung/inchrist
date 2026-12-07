@@ -190,6 +190,15 @@ textarea{min-height:84px;resize:vertical}
 #opening p{font-family:'Gowun Batang',serif;font-size:15px;line-height:1.9}
 #opening .opening-english{font-family:'Nanum Myeongjo',serif;font-size:12px;letter-spacing:.02em;color:var(--muted)}
 
+
+.field input,.field textarea{min-height:44px}
+.field input::placeholder,.field textarea::placeholder{font-size:12px;line-height:1.55;opacity:.72}
+.field textarea{min-height:100px}
+
+
+.birthday-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.birthday-row select{min-width:0}
+
 </style>
 </head>
 <body>
@@ -275,20 +284,46 @@ textarea{min-height:84px;resize:vertical}
             <input id="introName" name="이름" type="text" placeholder="이름을 입력해 주세요" required>
           </div>
           <div class="field">
-            <label for="birth">년생 (출생년도) * <small>YEAR OF BIRTH</small></label>
-            <input id="birth" name="출생연도" type="text" inputmode="numeric" maxlength="2" pattern="[0-9]{2}" placeholder="ex. 97, 03" required>
+            <label for="age">나이 * <small>AGE</small></label>
+            <input id="age" name="나이" type="text" placeholder="ex. 서른 즈음에, 예쁜 나이 스물다섯 살" required>
+          </div>
+          <div class="field">
+            <label for="birthday">생일 <small>BIRTHDAY</small></label>
+            <div class="birthday-row">
+              <select id="birthdayMonth" name="생일월" aria-label="생일 월">
+                <option value="">월 선택</option>
+                <option value="1">1월</option><option value="2">2월</option>
+                <option value="3">3월</option><option value="4">4월</option>
+                <option value="5">5월</option><option value="6">6월</option>
+                <option value="7">7월</option><option value="8">8월</option>
+                <option value="9">9월</option><option value="10">10월</option>
+                <option value="11">11월</option><option value="12">12월</option>
+              </select>
+              <select id="birthdayDay" name="생일일" aria-label="생일 일">
+                <option value="">일 선택</option>
+                <option value="1">1일</option><option value="2">2일</option><option value="3">3일</option><option value="4">4일</option><option value="5">5일</option><option value="6">6일</option><option value="7">7일</option><option value="8">8일</option><option value="9">9일</option><option value="10">10일</option><option value="11">11일</option><option value="12">12일</option><option value="13">13일</option><option value="14">14일</option><option value="15">15일</option><option value="16">16일</option><option value="17">17일</option><option value="18">18일</option><option value="19">19일</option><option value="20">20일</option><option value="21">21일</option><option value="22">22일</option><option value="23">23일</option><option value="24">24일</option><option value="25">25일</option><option value="26">26일</option><option value="27">27일</option><option value="28">28일</option><option value="29">29일</option><option value="30">30일</option><option value="31">31일</option>
+              </select>
+            </div>
           </div>
           <div class="field">
             <label for="position">청년부 내 나의 포지션 <small>MY ROLE IN THE YOUTH GROUP</small></label>
-            <input id="position" name="청년부포지션" type="text" placeholder="예: 분위기 메이커, 조용한 관찰자">
+            <input id="position" name="청년부포지션" type="text" placeholder="ex. 비주얼 센터, 입덕 회전문, 큐티(QT)">
+          </div>          </div>
+          <div class="field">
+            <label for="bloodType">혈액형 <small>BLOOD TYPE</small></label>
+            <input id="bloodType" name="혈액형" type="text" placeholder="ex. A++, BO, 오형">
+          </div>
+          <div class="field">
+            <label for="hobby">취미 <small>HOBBY</small></label>
+            <input id="hobby" name="취미" type="text" placeholder="ex. 넷플릭싱, 지나가는 강아지 귀여워하기, 성공하는 사람들의 공통점 연구">
           </div>
           <div class="field">
             <label for="talent">장기자랑 <small>SPECIAL TALENT</small></label>
-            <input id="talent" name="장기자랑" type="text" placeholder="숨겨둔 재능을 알려주세요">
+            <input id="talent" name="장기자랑" type="text" placeholder="ex. 웨이트 트레이닝, 돌줍기, 빨래개기">
           </div>
           <div class="field">
             <label for="message">한마디 <small>A MESSAGE</small></label>
-            <textarea id="message" name="한마디" placeholder="함께 나누고 싶은 말을 적어주세요"></textarea>
+            <textarea id="message" name="한마디" placeholder="ex. 믿음 소망 사랑 그중에 으뜸은 사랑, 일찍 일어나는 새는 일찍 일하고 일찍 잔다."></textarea>
           </div>
           <p class="small">입력하신 정보는 새내기 초청잔치 준비 및 참석 확인 목적으로만 사용됩니다. 제출 시 정보 수집 및 이용에 동의한 것으로 간주합니다.<br><span>Information will only be used to organize the event and confirm attendance.</span></p>
           <button class="submit" id="submitBtn" type="submit">작성 완료 · 제출하기 <span style="font-family:Arial,sans-serif;font-size:12px;font-weight:400">SUBMIT</span></button>
