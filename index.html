@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eee8dc">
-<title>새내기 초청잔치</title>
+<title>새내기 초청 & 크리스마스 파티</title>
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700;800&display=swap');
@@ -20,19 +20,13 @@ button,input,select,textarea{font:inherit}
 .envelope-stage{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .envelope-stage h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(38px,9vw,66px);line-height:1.05;margin:0 0 12px;text-transform:uppercase}
 .envelope-stage p{font-size:14px;color:var(--muted);margin:0 0 35px}
-.envelope{width:min(82vw,420px);height:260px;position:relative;cursor:pointer;filter:drop-shadow(0 13px 12px #0002);perspective:900px}
-.env-back{position:absolute;inset:0;background:#d8cbb5;border:2px solid var(--ink);border-radius:3px}
-.letter-peek{position:absolute;left:8%;right:8%;top:7%;height:84%;background:var(--cream);border:1px solid #8b8274;display:flex;align-items:center;justify-content:center;transition:transform .8s ease}
-.letter-peek span{font-family:'Gowun Batang',serif;font-weight:700;font-size:22px;letter-spacing:.12em}
-.env-left,.env-right,.env-bottom{position:absolute;inset:0}
-.env-left{background:#e6d9c5;clip-path:polygon(0 0,52% 52%,0 100%);border-left:2px solid var(--ink)}
-.env-right{background:#dfd1bb;clip-path:polygon(100% 0,48% 52%,100% 100%)}
-.env-bottom{background:#cdbda4;clip-path:polygon(0 100%,50% 48%,100% 100%);border-bottom:2px solid var(--ink)}
-.env-flap{position:absolute;inset:0;background:#c8b99f;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .85s cubic-bezier(.2,.7,.2,1);z-index:4;border-top:2px solid var(--ink)}
-.seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--red);color:#f8eee0;display:grid;place-items:center;font-family:'Black Han Sans';font-size:22px;border:2px solid #67271f;box-shadow:0 2px 0 #67271f}
-.opened .env-flap{transform:rotateX(180deg);z-index:0}
-.opened .letter-peek{transform:translateY(-95px)}
-.opened .seal{opacity:0;transition:opacity .2s}
+.envelope{width:min(92vw,520px);aspect-ratio:1/1;position:relative;cursor:pointer;filter:drop-shadow(0 16px 18px #3b1b1728);perspective:900px;isolation:isolate}
+.envelope-photo{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+.letter-copy{position:absolute;z-index:2;left:19%;right:19%;top:25%;height:37%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;color:#38201c;transition:transform .85s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.letter-copy .script{font-family:'Gowun Batang',serif;font-style:italic;font-weight:700;font-size:clamp(30px,7vw,54px);line-height:1.05;letter-spacing:-.06em;color:#5a1718}
+.letter-copy .subline{font-family:Arial,sans-serif;font-weight:700;font-size:clamp(8px,1.8vw,12px);letter-spacing:.08em;margin-top:10px;color:#2a211d}
+.opened .envelope-photo{transform:scale(1.025);filter:brightness(1.04)}
+.opened .letter-copy{transform:translateY(-34px);opacity:0}
 .open-btn{margin-top:26px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:13px 28px;letter-spacing:.08em;cursor:pointer}
 .hint{font-size:11px;color:var(--muted);margin-top:13px}
 .invitation{display:none;animation:rise .9s ease both}
@@ -261,14 +255,7 @@ textarea{min-height:84px;resize:vertical}
   white-space:nowrap;
   word-break:keep-all;
 }
-.letter-peek{z-index:2;}
-.env-left,.env-right,.env-bottom{z-index:3;}
-.opened .letter-peek{
-  z-index:6;
-  transform:translateY(-125px);
-  transition:transform .8s ease .12s, z-index 0s;
-}
-.opened .env-flap{z-index:0;}
+
 
 </style>
 </head>
@@ -281,10 +268,11 @@ textarea{min-height:84px;resize:vertical}
     <h1 id="openingGreeting">당신을 위한<br>초대장이 도착했습니다.</h1>
     <p id="openingSub">당신만을 위해 준비한 초대장이 도착했습니다.<br><span class="opening-english">A special invitation has arrived just for you.</span></p>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="봉투 열기">
-      <div class="env-back"></div>
-      <div class="letter-peek"><span>초대장</span></div>
-      <div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div>
-      <div class="env-flap"></div><div class="seal">초</div>
+      <img class="envelope-photo" src="assets/red-envelope-invitation.png" alt="딥 레드 종이 봉투에 담긴 아이보리 초대장">
+      <div class="letter-copy" aria-hidden="true">
+        <span class="script">You're Invited</span>
+        <span class="subline">KEUNBIT CHURCH YOUTH</span>
+      </div>
     </div>
     <button class="open-btn" id="openBtn">초대장 열어보기</button>
     <div class="hint">봉투를 눌러 초대장을 확인하세요</div>
@@ -311,7 +299,7 @@ textarea{min-height:84px;resize:vertical}
         <div class="classic-details">
           <div class="classic-detail">
             <span class="detail-icon">▦</span>
-            <div><b>일시</b><span>12월 19일 토요일</span><strong>오후 5시 – 8시</strong><small>Saturday, December 19 · 5:00–8:00 PM</small></div>
+            <div><b>일시</b><span>12월 19일 토요일</span><strong>오후 5시~ </strong><small>Saturday, December 19 · 5:00PM</small></div>
           </div>
           <div class="classic-detail">
             <span class="detail-icon">●</span>
@@ -319,7 +307,7 @@ textarea{min-height:84px;resize:vertical}
           </div>
           <div class="classic-detail">
             <span class="detail-icon">♧</span>
-            <div><b>복장</b><span class="classic-dress"><i>●</i> RED &nbsp;or&nbsp; <em>●</em> GREEN</span><small>Wear red or green</small></div>
+            <div><b>드레스코드</b><span class="classic-dress"><i>●</i> 빨강 RED &nbsp;or&nbsp; <em>●</em> 초록 GREEN</span><small>Wear red or green</small></div>
           </div>
           <img class="classic-gift" src="assets/vintage-gift.jpg" alt="빈티지 선물 상자 판화">
         </div>
@@ -381,8 +369,8 @@ textarea{min-height:84px;resize:vertical}
             <input id="position" name="청년부포지션" type="text" placeholder="ex. 비주얼 센터, 입덕 회전문, 큐티(QT)">
           </div>
           <div class="field">
-            <label for="bloodType">혈액형 <small>BLOOD TYPE</small></label>
-            <input id="bloodType" name="혈액형" type="text" placeholder="ex. A++, BO, 오형">
+            <label for="mbti">MBTI <small>MBTI</small></label>
+            <input id="mbti" name="MBTI" type="text" placeholder="ex. INFJ, CUTE">
           </div>
           <div class="field">
             <label for="hobby">취미 <small>HOBBY</small></label>
@@ -421,10 +409,10 @@ document.getElementById("guestName").textContent = safeName || "초대받은 분
 const openingGreeting = document.getElementById("openingGreeting");
 const openingSub = document.getElementById("openingSub");
 if (safeName) {
-  openingGreeting.textContent = `${safeName}님, 당신을 위한 초대장이 도착했습니다.`;
-  openingSub.innerHTML = '기쁜 마음으로 당신을 초대합니다.<br><span class="opening-english">You are warmly invited. This invitation was made just for you.</span>';
+  openingGreeting.textContent = `${safeName}님, 초대장이 도착했습니다.`;
+  openingSub.innerHTML = '새내기 환영 & 크리스마스 파티에 당신을 초대합니다.<br><span class="opening-english">You are warmly invited. This invitation was made just for you.</span>';
 } else {
-  openingGreeting.innerHTML = '당신을 위한<br>초대장이 도착했습니다.';
+  openingGreeting.textContent = '초대장이 도착했습니다.';
 }
 document.getElementById("formGuestName").value = safeName;
 document.getElementById("introName").value = safeName;
