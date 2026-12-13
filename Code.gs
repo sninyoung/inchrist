@@ -262,9 +262,6 @@ textarea{min-height:84px;resize:vertical}
 }
 
 
-
-
-/* 영문 문구 전체를 직전 버전보다 2px 작게 조정 */
 .kicker,
 .classic-english,
 .classic-detail small,
@@ -487,7 +484,7 @@ frame.addEventListener("load",()=>{
   form.classList.add("hidden");
   const result=document.getElementById("result");
   result.style.display="block";
-  result.textContent="응답이 접수되었습니다. 함께해 주셔서 감사합니다!";
+  result.textContent="응답이 접수되었습니다. 감사합니다!";
 });
 form.addEventListener("submit",e=>{
   e.preventDefault();
@@ -502,7 +499,6 @@ form.addEventListener("submit",e=>{
   sendForm.method="POST";
   sendForm.action=GOOGLE_SCRIPT_URL;
   sendForm.target="submitFrame";
-[...new FormData(form).entries()].forEach(([name,value])=>{
   [...new FormData(form).entries()].forEach(([name,value])=>{
     const input=document.createElement("input");
     input.type="hidden";input.name=name;input.value=value;sendForm.appendChild(input);
