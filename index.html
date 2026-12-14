@@ -429,8 +429,8 @@ label small,
 </div>
 <iframe name="submitFrame" id="submitFrame" class="hidden"></iframe>
 <script>
-/* 배포 후 Google Apps Script 웹 앱 URL을 아래에 붙여넣으세요. */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBFp3A8xahSJCYe6uj82QMUMrVHUSseUecWUXK8URqC2O4DOJ01l1DY-O8J84hnRWpGQ/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwieBG2l9j9rspRAnAYKzVPxP7TjWT877qu-gMRQHRnibOQqDc7xqJU83I8oCGjzgI79g/exec";
+
 const params = new URLSearchParams(location.search);
 const invitee = params.get("name") || params.get("to") || "";
 const safeName = invitee.trim().slice(0,30);
@@ -462,60 +462,71 @@ openBtn.addEventListener("click",openInvitation);
 envelope.addEventListener("click",openInvitation);
 envelope.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openInvitation();}});
 
-// 전화번호: 숫자만 입력해도 하이픈을 자동으로 삽입합니다.
+// 전화번호 자동 하이픈
 const phoneInput = document.getElementById("phone");
 phoneInput.addEventListener("input", () => {
-  let digits = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+  let digits = phoneInput.value.replace(/\\D/g, "").slice(0, 11);
   if (digits.startsWith("02")) {
-    if (digits.length > 2 && digits.length <= 6) digits = digits.replace(/(02)(\d+)/, "$1-$2");
-    else if (digits.length > 6) digits = digits.replace(/(02)(\d{3,4})(\d{0,4})/, "$1-$2-$3");
+    if (digits.length > 2 && digits.length <= 6) digits = digits.replace(/(02)(\\d+)/, "$1-$2");
+    else if (digits.length > 6) digits = digits.replace(/(02)(\\d{3,4})(\\d{0,4})/, "$1-$2-$3");
   } else if (digits.length > 7) {
-    digits = digits.replace(/(\d{3})(\d{3,4})(\d{0,4})/, "$1-$2-$3");
+    digits = digits.replace(/(\\d{3})(\\d{3,4})(\\d{0,4})/, "$1-$2-$3");
   } else if (digits.length > 3) {
-    digits = digits.replace(/(\d{3})(\d+)/, "$1-$2");
+    digits = digits.replace(/(\\d{3})(\\d+)/, "$1-$2");
   }
   phoneInput.value = digits;
 });
 
 const form = document.getElementById("inviteForm");
-const frame = document.getElementById("submitFrame");
-let waiting = false;
-frame.addEventListener("load",()=>{
-  if(!waiting) return;
-  waiting=false;
-  document.getElementById("submitBtn").disabled=false;
-  form.classList.add("hidden");
-  const result=document.getElementById("result");
-  result.style.display="block";
-  result.textContent="응답이 접수되었습니다. 함께해 주셔서 감사합니다!";
-});
-form.addEventListener("submit",e=>{
+const submitBtn = document.getElementById("submitBtn");
+const result = document.getElementById("result");
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if(GOOGLE_SCRIPT_URL.startsWith("PASTE_")){
-    alert("아직 응답 저장소가 연결되지 않았어요. 안내 파일의 Google Apps Script 설정을 먼저 완료해 주세요.");
-    return;
+  if (submitBtn.disabled) return;
+
+  const values = new FormData(form);
+  const birthdayMonth = values.get("생일월") || "";
+  const birthdayDay = values.get("생일일") || "";
+  const birthday = birthdayMonth && birthdayDay ? `${birthdayMonth}월 ${birthdayDay}일` : (birthdayMonth ? `${birthdayMonth}월` : (birthdayDay ? `${birthdayDay}일` : ""));
+
+  // GS 코드가 사용하는 JSON 키 이름에 맞춰 전송합니다.
+  const payload = {
+    attendance: values.get("참석여부") || "",
+    phone: values.get("연락처") || "",
+    name: values.get("이름") || "",
+    age: values.get("나이") || "",
+    birthday,
+    position: values.get("청년부포지션") || "",
+    mbti: values.get("MBTI") || "",
+    hobby: values.get("취미") || "",
+    talent: values.get("특기") || "",
+    performance: values.get("장기자랑") || "",
+    message: values.get("한마디") || ""
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "전송 중...";
+  result.style.display = "block";
+  result.textContent = "응답을 전송하고 있습니다.";
+
+  try {
+    // Apps Script doPost(e)는 e.postData.contents의 JSON을 읽으므로
+    // text/plain으로 JSON 문자열을 전달해 preflight 요청을 피합니다.
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+
+    result.textContent = "응답 전송 요청을 완료했습니다. 스프레드시트에 등록되었는지 확인해 주세요.";
+    form.classList.add("hidden");
+  } catch (error) {
+    result.textContent = "전송에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "제출하기";
   }
-  if(waiting) return;
-  waiting=true;
-  document.getElementById("submitBtn").disabled=true;
-  const sendForm=document.createElement("form");
-  sendForm.method="POST";
-  sendForm.action=GOOGLE_SCRIPT_URL;
-  sendForm.target="submitFrame";
-  [...new FormData(form).entries()].forEach(([name,value])=>{
-    const input=document.createElement("input");
-    input.type="hidden";input.name=name;input.value=value;sendForm.appendChild(input);
-  });
-  document.body.appendChild(sendForm);
-  sendForm.submit();
-  sendForm.remove();
-  setTimeout(()=>{
-    if(waiting){
-      waiting=false;
-      document.getElementById("submitBtn").disabled=false;
-      alert("제출 결과를 확인하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
-    }
-  },12000);
 });
 </script>
 </body>
