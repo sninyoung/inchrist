@@ -262,6 +262,9 @@ textarea{min-height:84px;resize:vertical}
 }
 
 
+
+
+/* 영문 문구 전체를 직전 버전보다 2px 작게 조정 */
 .kicker,
 .classic-english,
 .classic-detail small,
@@ -283,44 +286,6 @@ label small,
 }
 .submit span{font-size:15px!important}
 
-
-/* Envelope photo states: supplied closed/open invitation images */
-#opening.envelope-stage{
-  min-height:calc(100svh - 40px);
-  gap:0;
-  padding:12px 0 28px;
-}
-#opening .envelope{
-  width:min(100%, 650px);
-  aspect-ratio:1122 / 1402;
-  height:auto;
-  position:relative;
-  overflow:hidden;
-  cursor:pointer;
-  filter:drop-shadow(0 16px 18px #3b1b1728);
-  perspective:none;
-}
-#opening .envelope-state{
-  position:absolute;
-  inset:0;
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  transition:opacity .75s ease;
-}
-#opening .closed-envelope{opacity:1;z-index:1}
-#opening .open-envelope{opacity:0;z-index:2}
-#opening .envelope.opened .closed-envelope{opacity:0}
-#opening .envelope.opened .open-envelope{opacity:1}
-#opening .open-btn{margin-top:12px}
-#opening .hint{margin-top:10px}
-@media(max-width:520px){
-  #opening.envelope-stage{min-height:calc(100svh - 28px);padding:6px 0 22px}
-  #opening .envelope{width:min(100%, 520px)}
-  #opening .open-btn{margin-top:8px;padding:12px 20px}
-}
-
 </style>
 </head>
 <body>
@@ -328,20 +293,25 @@ label small,
 <div class="paper-grain"></div>
 <div class="content">
   <div class="kicker">A SPECIAL INVITATION · YOUTH FELLOWSHIP</div>
-  <section class="envelope-stage" id="opening" aria-label="초대장">
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="닫힌 초대장 열기">
-      <img class="envelope-state closed-envelope" src="assets/envelope_closed.webp" alt="닫힌 빨간 초대장 봉투">
-      <img class="envelope-state open-envelope" src="assets/envelope_opened.webp" alt="열린 빨간 초대장과 초대 문구">
+  <section class="envelope-stage" id="opening">
+    <h1 id="openingGreeting">당신을 초대합니다.</h1>
+    <p id="openingSub"><span class="opening-english">A special invitation awaits you.</span></p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="봉투 열기">
+      <img class="envelope-photo" src="assets/envelope-empty.png" alt="종이가 보이지 않는 딥 레드 봉투"><img class="letter-paper" src="assets/invitation-paper-isolated.png" alt="아이보리 직사각형 초대장 종이"><img class="envelope-front" src="assets/envelope-front-pocket.png" alt="봉투 앞면">
+      <div class="letter-copy" aria-hidden="true">
+        <span class="script">You're Invited</span>
+        <span class="subline">KEUNBIT CHURCH YOUTH</span>
+      </div>
     </div>
-    <button class="open-btn" id="openBtn" type="button">초대장 열기 · OPEN INVITATION</button>
-    <div class="hint">봉투를 누르면 초대장이 열립니다 · TAP TO OPEN</div>
+    <button class="open-btn" id="openBtn">초대장을 눌러보세요</button>
+    <div class="hint">봉투를 눌러 초대장을 확인하세요</div>
   </section>
 
   <main class="invitation" id="invitation">
     <article class="classic-invitation">
       <div class="classic-frame">
         <div class="classic-illustration">
-          <img src="assets/vintage-couple.jpg" alt="빈티지 판화 스타일로 그린 환영하는 청년들" onerror="this.style.display='none'">
+          <img src="assets/vintage-couple.jpg" alt="빈티지 판화 스타일로 그린 환영하는 청년들">
         </div>
 
         <div class="classic-center">
@@ -368,7 +338,7 @@ label small,
             <span class="detail-icon">♧</span>
             <div><b>드레스코드</b><span class="classic-dress"><i>●</i> 빨강 <span class="dress-en">RED</span> &nbsp;or&nbsp; <em>●</em> 초록 <span class="dress-en">GREEN</span></span><small>Wear red or green</small></div>
           </div>
-          <img class="classic-gift" src="assets/vintage-gift.jpg" alt="빈티지 선물 상자 판화" onerror="this.style.display='none'">
+          <img class="classic-gift" src="assets/vintage-gift.jpg" alt="빈티지 선물 상자 판화">
         </div>
       </div>
 
@@ -460,7 +430,7 @@ label small,
 <iframe name="submitFrame" id="submitFrame" class="hidden"></iframe>
 <script>
 /* 배포 후 Google Apps Script 웹 앱 URL을 아래에 붙여넣으세요. */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwieBG2l9j9rspRAnAYKzVPxP7TjWT877qu-gMRQHRnibOQqDc7xqJU83I8oCGjzgI79g/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBFp3A8xahSJCYe6uj82QMUMrVHUSseUecWUXK8URqC2O4DOJ01l1DY-O8J84hnRWpGQ/exec";
 const params = new URLSearchParams(location.search);
 const invitee = params.get("name") || params.get("to") || "";
 const safeName = invitee.trim().slice(0,30);
@@ -478,19 +448,15 @@ document.getElementById("introName").value = safeName;
 
 const envelope = document.getElementById("envelope");
 const openBtn = document.getElementById("openBtn");
-let invitationOpened = false;
 function openInvitation(){
-  if(invitationOpened) return;
-  invitationOpened = true;
+  if(envelope.classList.contains("opened")) return;
   envelope.classList.add("opened");
-  envelope.setAttribute("aria-label", "열린 초대장");
   openBtn.disabled = true;
-  openBtn.textContent = "초대장을 여는 중 · OPENING...";
   setTimeout(()=>{
     document.getElementById("opening").style.display="none";
     document.getElementById("invitation").classList.add("show");
     window.scrollTo({top:0,behavior:"smooth"});
-  }, 1550);
+  },1550);
 }
 openBtn.addEventListener("click",openInvitation);
 envelope.addEventListener("click",openInvitation);
@@ -521,7 +487,7 @@ frame.addEventListener("load",()=>{
   form.classList.add("hidden");
   const result=document.getElementById("result");
   result.style.display="block";
-  result.textContent="응답이 접수되었습니다. 감사합니다!";
+  result.textContent="응답이 접수되었습니다. 함께해 주셔서 감사합니다!";
 });
 form.addEventListener("submit",e=>{
   e.preventDefault();
@@ -536,26 +502,20 @@ form.addEventListener("submit",e=>{
   sendForm.method="POST";
   sendForm.action=GOOGLE_SCRIPT_URL;
   sendForm.target="submitFrame";
-// 폼 항목을 한 번씩만 전송용 폼에 복사합니다.
-  for (const [name, value] of new FormData(form).entries()) {
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = name;
-    input.value = value;
-    sendForm.appendChild(input);
-  }
-
+  [...new FormData(form).entries()].forEach(([name,value])=>{
+    const input=document.createElement("input");
+    input.type="hidden";input.name=name;input.value=value;sendForm.appendChild(input);
+  });
   document.body.appendChild(sendForm);
   sendForm.submit();
   sendForm.remove();
-
-  setTimeout(() => {
-    if (waiting) {
-      waiting = false;
-      document.getElementById("submitBtn").disabled = false;
+  setTimeout(()=>{
+    if(waiting){
+      waiting=false;
+      document.getElementById("submitBtn").disabled=false;
       alert("제출 결과를 확인하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
     }
-  }, 12000);
+  },12000);
 });
 </script>
 </body>
