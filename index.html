@@ -31,10 +31,10 @@ button,input,select,textarea{font:inherit}
 .page{width:min(100%,900px);margin:0 auto;min-height:100vh;background:var(--paper);padding:20px 18px 54px;position:relative;overflow:hidden;box-shadow:0 0 30px #0002}
 .paper-grain{position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
 .content{position:relative;z-index:1}
-.kicker{font-size:10px;letter-spacing:.2em;text-align:center;margin:8px 0 24px;color:var(--muted)}
+.kicker{font-size:10px;letter-spacing:.2em;text-align:center;margin:8px 0 8px;color:var(--muted)}
 .envelope-stage{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.envelope-stage h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(38px,9vw,66px);line-height:1.05;margin:0 0 12px;text-transform:uppercase}
-.envelope-stage p{font-size:14px;color:var(--muted);margin:0 0 35px}
+.envelope-stage h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(38px,9vw,66px);line-height:1.05;margin:0 0 0;text-transform:uppercase}
+.envelope-stage p{font-size:14px;color:var(--muted);margin:0 0 0}
 .envelope{width:min(92vw,520px);aspect-ratio:1/1;position:relative;cursor:pointer;filter:drop-shadow(0 16px 18px #3b1b1728);perspective:900px;isolation:isolate}
 .envelope-photo{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1;transition:filter .9s ease}
 .opened .envelope-photo{filter:brightness(1.04)}
@@ -259,7 +259,7 @@ textarea{min-height:84px;resize:vertical}
 <div class="content">
   <div class="kicker">A SPECIAL INVITATION · YOUTH FELLOWSHIP</div>
   <section class="envelope-stage" id="opening">
-    <h1 id="openingGreeting">당신을 초대합니다.</h1>
+    <h1 id="openingGreeting">새내기 환영회&amp;크리스마스 파티에 <br> 당신을 초대합니다.</h1>
     <p id="openingSub"><span class="opening-english">A special invitation awaits you.</span></p>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="봉투 열기">
       <img class="envelope-photo" id="envelopeImage" src="assets/envelope_closed.png" alt="닫힌 빨간색 초대장 봉투">
