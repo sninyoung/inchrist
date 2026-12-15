@@ -377,8 +377,7 @@ textarea{min-height:84px;resize:vertical}
         <div id="result" role="status"></div>
       </div>
     </section>
-    <div class="footer"><h4>완료되었습니다. 토요일 5시에 만나요!</h4>
-     WE CAN'T WAIT TO SEE YOU · SEE YOU SOON!</div>
+    <div class="footer"></div>
   </main>
 </div>
 </div>
@@ -513,7 +512,7 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify(payload)
     });
 
-    result.textContent = "참석 의사 전달이 완료되었습니다. 토요일 5시에 만나요!";
+    result.textContent = "완료되었습니다.\n 토요일 5시에 만나요! \n WE CAN'T WAIT TO SEE YOU · SEE YOU SOON!";
     form.classList.add("hidden");
 
   } catch (error) {
