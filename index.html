@@ -511,7 +511,8 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify(payload)
     });
 
-    result.textContent = "완료되었습니다.\n 토요일 5시에 만나요! \n WE CAN'T WAIT TO SEE YOU · SEE YOU SOON!";
+    result.textContent = "완료되었습니다.\n토요일 5시에 만나요!\nSEE YOU SOON!";
+    result.style.whiteSpace = "pre-line";
     form.classList.add("hidden");
 
   } catch (error) {
