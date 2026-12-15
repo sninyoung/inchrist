@@ -271,20 +271,20 @@ textarea{min-height:84px;resize:vertical}
 
         <div class="classic-details">
           <div class="classic-detail">
-            <span class="detail-icon">▦</span>
+            <span class="detail-icon">📅</span>
             <div><b>일시</b><span>12월 19일 토요일</span><strong>오후 5시~ </strong><small>Saturday, December 19 · 5:00PM</small></div>
           </div>
           <div class="classic-detail">
-            <span class="detail-icon">●</span>
+            <span class="detail-icon">⛪</span>
             <div><b>장소</b><span>비전홀 &amp; 지하교육관</span><small>Vision Hall &amp; Basement Education Hall</small></div>
           </div>
-         <div class="classic-detail">
-            <span class="detail-icon">●</span>
-            <div><b>선물</b><span>1만원 정도의 선물을 준비해주세요 </span><small>Prepare a gift worth around ₩10,000.</small></div>
+          <div class="classic-detail">
+            <span class="detail-icon">👗</span>
+            <div><b>드레스코드</b><span class="classic-dress"><i>●</i> 빨강 <span class="dress-en">RED</span> &nbsp;or&nbsp; <em>●</em> 초록 <span class="dress-en">GREEN</span></span><small>Wear red or green</small></div>
           </div>
           <div class="classic-detail">
-            <span class="detail-icon">♧</span>
-            <div><b>드레스코드</b><span class="classic-dress"><i>●</i> 빨강 <span class="dress-en">RED</span> &nbsp;or&nbsp; <em>●</em> 초록 <span class="dress-en">GREEN</span></span><small>Wear red or green</small></div>
+            <span class="detail-icon">🎁 </span>
+            <div><b>선물</b><span>1만원 정도의 선물을 준비해주세요 </span><small>Prepare a gift worth around ₩10,000.</small></div>
           </div>
           <img class="classic-gift" src="assets/gift_box.png" alt="빈티지 선물 상자 판화">
         </div>
@@ -294,14 +294,17 @@ textarea{min-height:84px;resize:vertical}
         <span>※ 입장 시 암호를 대시오!</span>
         <span class="password-english">ENTRY PASSWORD</span>
         <strong>암호 : 에바다!</strong>
+        <small>Ephphatha!</small>
       </div>
-      <div class="classic-footer">큰빛교회 아름다운 청년부 · KEUNBIT CHURCH YOUTH</div>
     </article>
 
     <section class="section">
-      <div class="section-head"><div class="en">RSVP · YOUR REPLY</div><h2>참석 여부를 알려주세요</h2><div class="en-sub">PLEASE RSVP</div></div>
       <div class="card">
         <form id="inviteForm">
+          <div class="section-head">
+            <div class="en">RSVP · YOUR REPLY</div>
+            <h2>참석 여부를 알려주세요</h2
+          </div>
           <input type="hidden" name="초대받은이름" id="formGuestName">
           <div class="field">
             <label>참석 여부 * <small>ATTENDANCE</small></label>
@@ -419,12 +422,12 @@ function openInvitation(){
   envelopeImage.alt = "열린 빨간색 초대장 봉투";
   envelope.classList.add("opened");
 
-  // 열린 봉투를 약 3초간 보여준 뒤 초대 정보 페이지로 이동합니다.
+  // 열린 봉투를 약 2초간 보여준 뒤 초대 정보 페이지로 이동합니다.
   setTimeout(() => {
     document.getElementById("opening").style.display = "none";
     document.getElementById("invitation").classList.add("show");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, 3000);
+  }, 2000);
 }
 
 openBtn.addEventListener("click", openInvitation);
@@ -506,7 +509,7 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify(payload)
     });
 
-    result.textContent = "응답 전송 요청을 완료했습니다. 스프레드시트에 등록되었는지 확인해 주세요.";
+    result.textContent = "참석 의사 전달이 완료되었습니다. 토요일 5시에 만나요!";
     form.classList.add("hidden");
 
   } catch (error) {
