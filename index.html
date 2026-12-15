@@ -491,12 +491,14 @@ form.addEventListener("submit", async (e) => {
   const birthday = birthdayMonth && birthdayDay ? `${birthdayMonth}월 ${birthdayDay}일` : (birthdayMonth ? `${birthdayMonth}월` : (birthdayDay ? `${birthdayDay}일` : ""));
 
   // GS 코드가 사용하는 JSON 키 이름에 맞춰 전송합니다.
+  // Apps Script로 전송할 응답 데이터
   const payload = {
+    invitee: values.get("초대받은이름") || "",
     attendance: values.get("참석여부") || "",
     phone: values.get("연락처") || "",
     name: values.get("이름") || "",
     age: values.get("나이") || "",
-    birthday,
+    birthday: birthday,
     position: values.get("청년부포지션") || "",
     mbti: values.get("MBTI") || "",
     hobby: values.get("취미") || "",
@@ -509,6 +511,7 @@ form.addEventListener("submit", async (e) => {
   submitBtn.textContent = "전송 중...";
   result.style.display = "block";
   result.textContent = "응답을 전송하고 있습니다.";
+
 
   try {
     // Apps Script doPost(e)는 e.postData.contents의 JSON을 읽으므로
