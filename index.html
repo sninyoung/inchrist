@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,8 +7,8 @@
 <meta name="theme-color" content="#eee8dc">
 <title>새내기 초청 & 크리스마스 파티</title>
 <style>
-
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700;800&display=swap');
+
 :root{--paper:#eee5d4;--ink:#211f1a;--muted:#655e52;--line:#282720;--red:#963d32;--green:#263b30;--cream:#f7f0e4}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -22,16 +23,7 @@ button,input,select,textarea{font:inherit}
 .envelope-stage p{font-size:14px;color:var(--muted);margin:0 0 35px}
 .envelope{width:min(92vw,520px);aspect-ratio:1/1;position:relative;cursor:pointer;filter:drop-shadow(0 16px 18px #3b1b1728);perspective:900px;isolation:isolate}
 .envelope-photo{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1;transition:filter .9s ease}
-/* 초대장 종이는 독립된 가로 직사각형. 열기 전에는 봉투 안쪽 아래에 숨깁니다. */
-.letter-paper{position:absolute;z-index:2;width:74%;height:58%;left:13%;top:17%;object-fit:fill;pointer-events:none;transform:translateY(78%);opacity:0;transition:transform 1.25s cubic-bezier(.2,.75,.2,1),opacity .35s ease;clip-path:none}
-/* 봉투 앞면을 종이 위에 다시 올려 종이의 아래쪽을 자연스럽게 가립니다. */
-.envelope-front{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none}
-.letter-copy{position:absolute;z-index:4;opacity:0;left:17%;right:17%;top:22%;height:34%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;color:#38201c;transform:translateY(75%);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
-.letter-copy .script{font-family:'Gowun Batang',serif;font-style:italic;font-weight:700;font-size:clamp(30px,7vw,54px);line-height:1.05;letter-spacing:-.06em;color:#5a1718}
-.letter-copy .subline{font-family:Arial,sans-serif;font-weight:700;font-size:clamp(8px,1.8vw,12px);letter-spacing:.08em;margin-top:10px;color:#2a211d}
 .opened .envelope-photo{filter:brightness(1.04)}
-.opened .letter-paper{transform:translateY(-3%);opacity:1}
-.opened .letter-copy{transform:translateY(-3%);opacity:1;transition-delay:1.25s}
 .open-btn{margin-top:26px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:13px 28px;letter-spacing:.08em;cursor:pointer}
 .hint{font-size:11px;color:var(--muted);margin-top:13px}
 .invitation{display:none;animation:rise .9s ease both}
@@ -76,7 +68,11 @@ button,input,select,textarea{font:inherit}
 .section{margin:34px 0 0}
 .section-head{text-align:center;margin-bottom:18px;border-bottom:3px double var(--ink);padding-bottom:12px}
 .section-head .en{font-size:10px;letter-spacing:.24em;color:var(--muted)}
-.en-sub{font-family:Arial,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-top:5px}.intro-note{text-align:center;font-size:12px;line-height:1.8;margin:10px 0 0;color:var(--red)}.intro-note span{font-family:Arial,sans-serif;font-size:10px;color:var(--muted)}label small,.detail small{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.06em;color:#514b42;font-weight:500}.section-head h2{font-family:'Gowun Batang',serif;font-weight:700;font-size:26px;margin:5px 0 0}
+.en-sub{font-family:Arial,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-top:5px}
+.intro-note{text-align:center;font-size:12px;line-height:1.8;margin:10px 0 0;color:var(--red)}
+.intro-note span{font-family:Arial,sans-serif;font-size:10px;color:var(--muted)}
+label small,.detail small{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.06em;color:#514b42;font-weight:500}
+.section-head h2{font-family:'Gowun Batang',serif;font-weight:700;font-size:26px;margin:5px 0 0}
 .card{border:2px solid var(--ink);padding:20px 16px;background:#e8dece;box-shadow:5px 5px 0 #c8bda9}
 .field{margin:0 0 17px}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
@@ -94,6 +90,7 @@ textarea{min-height:84px;resize:vertical}
 #result{display:none;text-align:center;padding:18px;border:1px dashed var(--line);margin-top:16px;font-weight:700;line-height:1.8}
 .footer{text-align:center;font-size:11px;color:var(--muted);margin:38px 0 10px;letter-spacing:.08em}
 .hidden{display:none!important}
+
 @media(max-width:520px){
  .page{padding:14px 10px 40px}
  .news-paper{padding:6px}
@@ -107,10 +104,18 @@ textarea{min-height:84px;resize:vertical}
  .info-panel{grid-template-columns:1fr}
  .info-left{border-right:0;border-bottom:1px solid var(--ink);padding:10px}
  .info-right{padding:12px}
- .detail{font-size:14px;grid-template-columns:54px 1fr}.detail b{font-size:14px}.detail small{font-size:10px}
+ .detail{font-size:14px;grid-template-columns:54px 1fr}
+ .detail b{font-size:14px}
+ .detail small{font-size:10px}
 }
-@media(min-width:700px){.page{padding:28px 34px 60px}.news-paper{padding:14px}.hero-stamp{height:245px}.story-copy{font-size:16px}.info-right{padding:18px}.detail{font-size:15px}}
-
+@media(min-width:700px){
+ .page{padding:28px 34px 60px}
+ .news-paper{padding:14px}
+ .hero-stamp{height:245px}
+ .story-copy{font-size:16px}
+ .info-right{padding:18px}
+ .detail{font-size:15px}
+}
 
 /* Classic engraved invitation banner */
 .classic-invitation{--paper:#eee5d4;--ink:#211f1a;--green:#263b30;--red:#963d32;color:var(--ink);margin:0 auto 28px}
@@ -136,7 +141,8 @@ textarea{min-height:84px;resize:vertical}
 .classic-detail strong{font-size:17px;background:var(--ink);color:var(--paper);padding:2px 8px;align-self:flex-start;line-height:1.3}
 .classic-detail small{font-family:Arial,sans-serif;font-size:9px;line-height:1.35;letter-spacing:.01em;color:#51483d;overflow-wrap:anywhere}
 .detail-icon{font-size:23px;font-weight:800;line-height:1;color:var(--ink);text-align:center}
-.classic-dress{font-family:'Gowun Batang',serif!important;font-weight:800!important;white-space:nowrap}.classic-dress .dress-en{font-family:Arial,sans-serif;font-weight:800}
+.classic-dress{font-family:'Gowun Batang',serif!important;font-weight:800!important;white-space:nowrap}
+.classic-dress .dress-en{font-family:Arial,sans-serif;font-weight:800}
 .classic-dress i{font-style:normal;color:var(--red)}
 .classic-dress em{font-style:normal;color:var(--green)}
 .classic-gift{position:absolute;width:58px;height:88px;object-fit:contain;right:0;bottom:0;mix-blend-mode:multiply;opacity:.92}
@@ -145,6 +151,7 @@ textarea{min-height:84px;resize:vertical}
 .classic-password .password-english{font-family:Arial,sans-serif;font-size:9px;letter-spacing:.12em;color:#d8cbb7;border-left:1px solid #c9bda8;padding-left:14px}
 .classic-password strong{background:var(--paper);color:var(--ink);border:2px solid #d2c5b1;padding:5px 18px;font-family:'Gowun Batang',serif;font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:.08em}
 .classic-footer{text-align:center;font-size:10px;letter-spacing:.14em;margin:10px 0 0;color:#62594d}
+
 @media(max-width:650px){
  .classic-frame{grid-template-columns:34% 66%;padding:11px 9px;min-height:0}
  .classic-illustration{grid-row:1;grid-column:1;padding:4px;border-right:1px dotted #39352e}
@@ -184,63 +191,26 @@ textarea{min-height:84px;resize:vertical}
  .classic-password .password-english{border:0;padding:0}
 }
 
-
 #opening h1{max-width:760px;font-family:'Gowun Batang',serif;font-weight:800;line-height:1.25;letter-spacing:-.045em;font-size:clamp(30px,7vw,54px);overflow-wrap:anywhere}
 #opening p{font-family:'Gowun Batang',serif;font-size:15px;line-height:1.9}
 #opening .opening-english{font-family:'Nanum Myeongjo',serif;font-size:12px;letter-spacing:.02em;color:var(--muted)}
-
-
 .field input,.field textarea{min-height:44px}
 .field input::placeholder,.field textarea::placeholder{font-size:12px;line-height:1.55;opacity:.72}
 .field textarea{min-height:100px}
-
-
 .birthday-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .birthday-row select{min-width:0}
-
 
 /* v10 mobile layout fixes */
 .birthday-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .birthday-row select{min-width:0}
 @media(max-width:650px){
-  .classic-details{
-    grid-template-columns:1fr;
-    gap:10px;
-    padding:13px 7px 8px;
-  }
-  .classic-detail{
-    grid-template-columns:25px minmax(0,1fr);
-    gap:7px;
-    align-items:start;
-  }
-  .classic-detail>div{
-    display:flex;
-    flex-direction:row;
-    flex-wrap:wrap;
-    align-items:baseline;
-    column-gap:8px;
-    row-gap:3px;
-    min-width:0;
-  }
-  .classic-detail b{
-    flex:0 0 38px;
-    font-size:14px;
-  }
-  .classic-detail span:not(.detail-icon){
-    font-size:14px;
-    overflow-wrap:anywhere;
-  }
-  .classic-detail strong{
-    display:inline-block;
-    white-space:nowrap;
-    font-size:14px;
-    padding:2px 8px;
-  }
-  .classic-detail small{
-    flex:0 0 100%;
-    margin-left:46px;
-    font-size:9px;
-  }
+  .classic-details{grid-template-columns:1fr;gap:10px;padding:13px 7px 8px}
+  .classic-detail{grid-template-columns:25px minmax(0,1fr);gap:7px;align-items:start}
+  .classic-detail>div{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:3px;min-width:0}
+  .classic-detail b{flex:0 0 38px;font-size:14px}
+  .classic-detail span:not(.detail-icon){font-size:14px;overflow-wrap:anywhere}
+  .classic-detail strong{display:inline-block;white-space:nowrap;font-size:14px;padding:2px 8px}
+  .classic-detail small{flex:0 0 100%;margin-left:46px;font-size:9px}
 }
 @media(max-width:390px){
   .classic-frame{grid-template-columns:31% 69%;padding:8px 6px}
@@ -250,42 +220,20 @@ textarea{min-height:84px;resize:vertical}
   .classic-detail small{margin-left:46px}
 }
 
-
-
 /* Targeted fixes: mobile event time + rectangular invitation paper layering */
-.classic-detail strong{
-  flex:0 0 auto;
-  width:max-content;
-  max-width:100%;
-  white-space:nowrap;
-  word-break:keep-all;
-}
-
-
-
+.classic-detail strong{flex:0 0 auto;width:max-content;max-width:100%;white-space:nowrap;word-break:keep-all}
 
 /* 영문 문구 전체를 직전 버전보다 2px 작게 조정 */
-.kicker,
-.classic-english,
-.classic-detail small,
-.classic-password .password-english,
-#opening .opening-english,
-.section-head .en,
-.en-sub,
-.intro-note span,
-label small,
-.detail small,
-.photo-caption,
-.publisher,
-.footer,
-.classic-footer,
-.classic-dress .dress-en,
-.letter-copy .subline,
-.radio-option small {
-  font-size: calc(1em - 2px) !important;
-}
+.kicker,.classic-english,.classic-detail small,.classic-password .password-english,#opening .opening-english,.section-head .en,.en-sub,.intro-note span,label small,.detail small,.photo-caption,.publisher,.footer,.classic-footer,.classic-dress .dress-en,.letter-copy .subline,.radio-option small{font-size:calc(1em - 2px)!important}
 .submit span{font-size:15px!important}
 
+/* 실제 assets 파일명에 맞춘 이미지 및 모바일 선물상자 표시 */
+.envelope-photo{display:block;width:100%;height:100%;object-fit:contain}
+.classic-gift{display:block;width:58px;height:88px;object-fit:contain;right:0;bottom:0}
+@media(max-width:650px){
+  .classic-details{padding-bottom:58px}
+  .classic-gift{display:block;width:42px;height:58px}
+}
 </style>
 </head>
 <body>
@@ -297,11 +245,7 @@ label small,
     <h1 id="openingGreeting">당신을 초대합니다.</h1>
     <p id="openingSub"><span class="opening-english">A special invitation awaits you.</span></p>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="봉투 열기">
-      <img class="envelope-photo" src="assets/envelope-empty.png" alt="종이가 보이지 않는 딥 레드 봉투"><img class="letter-paper" src="assets/invitation-paper-isolated.png" alt="아이보리 직사각형 초대장 종이"><img class="envelope-front" src="assets/envelope-front-pocket.png" alt="봉투 앞면">
-      <div class="letter-copy" aria-hidden="true">
-        <span class="script">You're Invited</span>
-        <span class="subline">KEUNBIT CHURCH YOUTH</span>
-      </div>
+      <img class="envelope-photo" id="envelopeImage" src="assets/envelope_closed.png" alt="닫힌 빨간색 초대장 봉투">
     </div>
     <button class="open-btn" id="openBtn">초대장을 눌러보세요</button>
     <div class="hint">봉투를 눌러 초대장을 확인하세요</div>
@@ -311,7 +255,7 @@ label small,
     <article class="classic-invitation">
       <div class="classic-frame">
         <div class="classic-illustration">
-          <img src="assets/vintage-couple.jpg" alt="빈티지 판화 스타일로 그린 환영하는 청년들">
+          <img src="assets/vintage_couple.png" alt="빈티지 판화 스타일로 그린 환영하는 청년들">
         </div>
 
         <div class="classic-center">
@@ -338,7 +282,7 @@ label small,
             <span class="detail-icon">♧</span>
             <div><b>드레스코드</b><span class="classic-dress"><i>●</i> 빨강 <span class="dress-en">RED</span> &nbsp;or&nbsp; <em>●</em> 초록 <span class="dress-en">GREEN</span></span><small>Wear red or green</small></div>
           </div>
-          <img class="classic-gift" src="assets/vintage-gift.jpg" alt="빈티지 선물 상자 판화">
+          <img class="classic-gift" src="assets/gift_box.png" alt="빈티지 선물 상자 판화">
         </div>
       </div>
 
@@ -427,53 +371,86 @@ label small,
   </main>
 </div>
 </div>
-<iframe name="submitFrame" id="submitFrame" class="hidden"></iframe>
+
 <script>
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwieBG2l9j9rspRAnAYKzVPxP7TjWT877qu-gMRQHRnibOQqDc7xqJU83I8oCGjzgI79g/exec";
 
 const params = new URLSearchParams(location.search);
 const invitee = params.get("name") || params.get("to") || "";
 const safeName = invitee.trim().slice(0,30);
+
 document.getElementById("guestName").textContent = safeName || "초대받은 분";
+
 const openingGreeting = document.getElementById("openingGreeting");
 const openingSub = document.getElementById("openingSub");
+
 if (safeName) {
   openingGreeting.textContent = `${safeName}님을 초대합니다.`;
   openingSub.innerHTML = '<span class="opening-english">A special invitation awaits you.</span>';
 } else {
   openingGreeting.textContent = '당신을 초대합니다.';
 }
+
 document.getElementById("formGuestName").value = safeName;
 document.getElementById("introName").value = safeName;
 
 const envelope = document.getElementById("envelope");
+const envelopeImage = document.getElementById("envelopeImage");
 const openBtn = document.getElementById("openBtn");
+let isOpening = false;
+
+// 열린 봉투 이미지를 미리 불러와 클릭할 때 전환이 지연되지 않도록 합니다.
+const openedEnvelopePreload = new Image();
+openedEnvelopePreload.src = "assets/envelope_opend.png";
+
 function openInvitation(){
-  if(envelope.classList.contains("opened")) return;
-  envelope.classList.add("opened");
+  if (isOpening) return;
+
+  isOpening = true;
   openBtn.disabled = true;
-  setTimeout(()=>{
-    document.getElementById("opening").style.display="none";
+  openBtn.textContent = "초대장을 열고 있습니다...";
+
+  // 닫힌 봉투 이미지를 열린 봉투 이미지로 교체합니다.
+  envelopeImage.src = "assets/envelope_opend.png";
+  envelopeImage.alt = "열린 빨간색 초대장 봉투";
+  envelope.classList.add("opened");
+
+  // 열린 봉투를 약 3초간 보여준 뒤 초대 정보 페이지로 이동합니다.
+  setTimeout(() => {
+    document.getElementById("opening").style.display = "none";
     document.getElementById("invitation").classList.add("show");
-    window.scrollTo({top:0,behavior:"smooth"});
-  },1550);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, 3000);
 }
-openBtn.addEventListener("click",openInvitation);
-envelope.addEventListener("click",openInvitation);
-envelope.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openInvitation();}});
+
+openBtn.addEventListener("click", openInvitation);
+envelope.addEventListener("click", openInvitation);
+
+envelope.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    openInvitation();
+  }
+});
 
 // 전화번호 자동 하이픈
 const phoneInput = document.getElementById("phone");
+
 phoneInput.addEventListener("input", () => {
-  let digits = phoneInput.value.replace(/\\D/g, "").slice(0, 11);
+  let digits = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+
   if (digits.startsWith("02")) {
-    if (digits.length > 2 && digits.length <= 6) digits = digits.replace(/(02)(\\d+)/, "$1-$2");
-    else if (digits.length > 6) digits = digits.replace(/(02)(\\d{3,4})(\\d{0,4})/, "$1-$2-$3");
+    if (digits.length > 2 && digits.length <= 6) {
+      digits = digits.replace(/(02)(\d+)/, "$1-$2");
+    } else if (digits.length > 6) {
+      digits = digits.replace(/(02)(\d{3,4})(\d{0,4})/, "$1-$2-$3");
+    }
   } else if (digits.length > 7) {
-    digits = digits.replace(/(\\d{3})(\\d{3,4})(\\d{0,4})/, "$1-$2-$3");
+    digits = digits.replace(/(\d{3})(\d{3,4})(\d{0,4})/, "$1-$2-$3");
   } else if (digits.length > 3) {
-    digits = digits.replace(/(\\d{3})(\\d+)/, "$1-$2");
+    digits = digits.replace(/(\d{3})(\d+)/, "$1-$2");
   }
+
   phoneInput.value = digits;
 });
 
@@ -483,14 +460,17 @@ const result = document.getElementById("result");
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+
   if (submitBtn.disabled) return;
 
   const values = new FormData(form);
   const birthdayMonth = values.get("생일월") || "";
   const birthdayDay = values.get("생일일") || "";
-  const birthday = birthdayMonth && birthdayDay ? `${birthdayMonth}월 ${birthdayDay}일` : (birthdayMonth ? `${birthdayMonth}월` : (birthdayDay ? `${birthdayDay}일` : ""));
 
-  // GS 코드가 사용하는 JSON 키 이름에 맞춰 전송합니다.
+  const birthday = birthdayMonth && birthdayDay
+    ? `${birthdayMonth}월 ${birthdayDay}일`
+    : (birthdayMonth ? `${birthdayMonth}월` : (birthdayDay ? `${birthdayDay}일` : ""));
+
   // Apps Script로 전송할 응답 데이터
   const payload = {
     invitee: values.get("초대받은이름") || "",
@@ -512,7 +492,6 @@ form.addEventListener("submit", async (e) => {
   result.style.display = "block";
   result.textContent = "응답을 전송하고 있습니다.";
 
-
   try {
     // Apps Script doPost(e)는 e.postData.contents의 JSON을 읽으므로
     // text/plain으로 JSON 문자열을 전달해 preflight 요청을 피합니다.
@@ -525,6 +504,7 @@ form.addEventListener("submit", async (e) => {
 
     result.textContent = "응답 전송 요청을 완료했습니다. 스프레드시트에 등록되었는지 확인해 주세요.";
     form.classList.add("hidden");
+
   } catch (error) {
     result.textContent = "전송에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.";
     submitBtn.disabled = false;
