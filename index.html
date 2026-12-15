@@ -283,7 +283,7 @@ textarea{min-height:84px;resize:vertical}
           </div>
           <p class="classic-welcome">오시는 분 대환영!</p>
           <p class="classic-english">Newcomers’ Welcome Party<br>&amp; Jesus’ Birthday Celebration</p>
-          <p class="classic-guest"><span id="guestName"></span>큰빛교회 아름다운 청년부</p>
+          <p class="classic-guest">큰빛교회 아름다운 청년부 <span id="guestName"></span></p>
         </div>
 
         <div class="classic-details">
@@ -404,7 +404,7 @@ const params = new URLSearchParams(location.search);
 const invitee = params.get("name") || params.get("to") || "";
 const safeName = invitee.trim().slice(0,30);
 
-document.getElementById("guestName").textContent = safeName || "초대받은 분";
+document.getElementById("guestName").textContent = safeName ? ` ${safeName}` : "";
 
 const openingGreeting = document.getElementById("openingGreeting");
 const openingSub = document.getElementById("openingSub");
