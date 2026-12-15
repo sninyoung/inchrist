@@ -404,7 +404,9 @@ const params = new URLSearchParams(location.search);
 const invitee = params.get("name") || params.get("to") || "";
 const safeName = invitee.trim().slice(0,30);
 
-document.getElementById("guestName").textContent = safeName ? ` ${safeName}` : "";
+
+document.getElementById("guestName").textContent =
+safeName ? ` ${safeName}` : "";
 
 const openingGreeting = document.getElementById("openingGreeting");
 const openingSub = document.getElementById("openingSub");
